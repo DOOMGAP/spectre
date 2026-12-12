@@ -74,7 +74,7 @@ export function AssessmentWizard() {
 
   // Fetch AI-generated adaptive follow-ups when reaching the adaptive_ai step
   useEffect(() => {
-    if (step.kind !== "adaptive_ai" || adaptiveLoaded || loadingAdaptive) return;
+    if (step.kind !== "adaptive_ai" || adaptiveLoaded) return;
 
     let cancelled = false;
     setLoadingAdaptive(true);
@@ -106,7 +106,7 @@ export function AssessmentWizard() {
     return () => {
       cancelled = true;
     };
-  }, [step.kind, adaptiveLoaded, loadingAdaptive, answers]);
+  }, [step.kind, adaptiveLoaded, answers]);
 
   function validateCurrentStep(): string | null {
     if (step.kind === "intro") return null;
